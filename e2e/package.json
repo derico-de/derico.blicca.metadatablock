@@ -1,0 +1,6 @@
+{
+  "name": "derico-blicca-metadatablock-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "devDependencies": { "playwright-core": "^1.49.0" }
+}

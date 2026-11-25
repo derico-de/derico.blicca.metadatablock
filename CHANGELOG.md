@@ -3,7 +3,9 @@
 ## 1.0.0a9 (unreleased)
 
 
-- Nothing changed yet.
+- Test the blocks in a browser on a site the suite starts itself
+  (`invoke e2e`); the editor's own test suite no longer covers this add-on.
+- Require Python 3.11, as `plone.blicca.auroraeditor` does.
 
 
 ## 1.0.0a8 (2026-11-13)
