@@ -1,10 +1,11 @@
 /**
  * The fields the CANVAS edits itself — bound through the host's form atom.
  *
- * The host keeps the content item being edited in a jotai atom registered
- * as the `formAtom` utility; Aurora's own title node reads and writes the
- * title through it with `useFieldFocusedAtom`, and the Blicca save carries
- * every field of that atom the canvas changed (block add-on contract §1.7).
+ * The Blicca editor offers the content item being edited as a jotai atom
+ * registered as the `formAtom` utility, and its save carries every field of
+ * that atom the canvas changed (block add-on contract §1.7). Aurora proper
+ * registered the same atom until `@plone/cmsui` 1.0.0-alpha.15; there the
+ * fallback below takes over and an edit is not saved.
  * A Metadata block binds a plain text field the same way (ADR 0002): what
  * the author types lands in the atom at once, the preview reads it from
  * there, and Save persists it with the blocks.

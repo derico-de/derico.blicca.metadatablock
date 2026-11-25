@@ -1,12 +1,11 @@
 /**
  * `metadata_select` — a `<select>` over a schema property's `choices`.
  *
- * `Field.tsx` does have a choices lane, but **only the Blicca wrapper
- * registers that slot**; upstream leaves it empty, so a field relying on
- * `choices` alone would render a select in `@@aurora-edit` and a bare text
- * input in Aurora proper. Declaring `widget: 'metadata_select'` sidesteps
- * it: `getWidgetByName` sits above `getWidgetByChoices` in the resolution
- * chain, so the same field resolves to this widget in both hosts.
+ * cmsui registers a `choices` widget of its own since 1.0.0-alpha.15; before
+ * that only the Blicca editor did, and a field with `choices` alone was a text
+ * input in Aurora proper. Declaring `widget: 'metadata_select'` gives the field
+ * this widget in every host, because `Field.tsx` looks at `widget` before
+ * `choices`.
  *
  * With nothing stored, the control shows the schema's `default` rather than
  * the first choice; displaying it is **not** storing it. A stored value

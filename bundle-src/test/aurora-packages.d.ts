@@ -46,9 +46,11 @@ declare module '@plone/cmsui' {
 
 import type { ComponentType } from 'react';
 
-declare module '@plone/components/quanta' {
+declare module '@plone/cmsui/components/PickerWidgets/PickerWidgets' {
   export const AlignWidget: ComponentType<any>;
-  export const TextField: ComponentType<any>;
+}
+declare module '@plone/cmsui/components/TextWidget/TextWidget' {
+  export const TextWidget: ComponentType<any>;
 }
 declare module '@plone/cmsui/components/ImageWidget/ImageWidget' {
   const ImageWidget: ComponentType<any>;

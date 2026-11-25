@@ -13,7 +13,7 @@ import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 import config from '@plone/registry';
-import { TextField } from '@plone/components/quanta';
+import { TextWidget } from '@plone/cmsui/components/TextWidget/TextWidget';
 
 import install, {
   MetadataBlockInfo,
@@ -24,7 +24,7 @@ import install, {
   MetadataView,
 } from '../src/index';
 import { METADATA_WIDGETS } from '../src/widgets';
-import { UPSTREAM_BLOCKS, choicesWidgetOf, installUpstreamRegistry } from './upstream-registry';
+import { UPSTREAM_BLOCKS, installUpstreamRegistry } from './upstream-registry';
 
 const aurora = installUpstreamRegistry(config as any);
 install(aurora);
@@ -41,15 +41,20 @@ const FIXTURES = JSON.parse(
   metadataSection: Array<{ name: string; data: any; html: string }>;
 };
 
-/** `Field.tsx`'s resolution chain, for the attributes the schemas use. */
+/**
+ * `Field.tsx`'s resolution chain, for the attributes the schema uses. Each
+ * lane reads only its own widget category, and an unknown `widget` name falls
+ * through to the next lane.
+ */
 function resolveWidget(name: string, property: Record<string, any>) {
   const c = aurora as any;
-  const byFieldId = c.getWidget(property.id ?? name) ?? null;
-  if (byFieldId) return byFieldId;
-  if (typeof property.widget === 'string') return c.getWidget(property.widget) ?? c.widgets.default;
-  if (property.choices || property.vocabulary) return c.widgets?.choices ?? null;
-  if (property.type) return c.getWidget(property.type) ?? null;
-  return c.widgets.default;
+  return (
+    c.getWidget(name, 'id') ??
+    (typeof property.widget === 'string' ? c.getWidget(property.widget, 'widget') : null) ??
+    (property.choices || property.vocabulary ? c.widgets?.choices : null) ??
+    (property.type ? c.getWidget(property.type, 'type') : null) ??
+    c.widgets.default
+  );
 }
 
 const ours = new Set<unknown>(Object.values(METADATA_WIDGETS));
@@ -92,7 +97,7 @@ describe.each([
       const isDefault = resolved === (aurora as any).widgets.default;
       if (verdict === 'default') {
         expect(isDefault).toBe(true);
-        expect(resolved).toBe(TextField);
+        expect(resolved).toBe(TextWidget);
       } else {
         expect(resolved).toBeTruthy();
         expect(isDefault).toBe(false);
@@ -101,8 +106,7 @@ describe.each([
     });
   }
 
-  it('leans on no `choices` widget — Aurora registers none', () => {
-    expect(choicesWidgetOf(aurora)).toBeUndefined();
+  it('leans on no `choices` widget: every choice field names its own', () => {
     for (const property of Object.values(properties)) {
       if (property.choices) expect(typeof property.widget).toBe('string');
     }
@@ -188,7 +192,7 @@ describe('bundle hygiene', () => {
   });
 
   it('carries none of the Aurora app stack it dev-depends on', () => {
-    for (const forbidden of ['@plone/cmsui', '@plone/components', '@plone/blocks', '@plone/theming', '@plone/layout', '@plone/plate', 'react-router']) {
+    for (const forbidden of ['@plone/cmsui', '@plone/components', '@plone/quanta', '@plone/blocks', '@plone/theming', '@plone/layout', '@plone/plate', 'react-router']) {
       expect(source).not.toContain(forbidden);
     }
   });

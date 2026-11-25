@@ -11,9 +11,9 @@
  *
  * The field pickers and the layout select name a NAMESPACED widget of this
  * package (`metadata_field`, `metadata_fields`, `metadata_select`):
- * `getWidgetByName` outranks every other lane in `Field.tsx`, and Aurora
- * registers no `choices` widget at all. The flags are plain `boolean`
- * fields, drawn by the host's checkbox widget.
+ * `widget` outranks `choices` and the field type in `Field.tsx`, so every
+ * host shows ours. The flags are plain `boolean` fields, drawn by the host's
+ * checkbox widget.
  *
  * The field widgets need the catalog to offer the page's fields: the
  * serializer's `catalog` on the node is passed through as a widget prop, and
