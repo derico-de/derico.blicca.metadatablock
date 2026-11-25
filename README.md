@@ -304,6 +304,21 @@ pnpm typecheck
 uv run --extra test pytest
 ```
 
+### Browser test
+
+`tests/test_e2e.py` drives the blocks in a real browser, on a Plone site that
+the suite starts itself (the `E2E_TESTING` layer in `testing.py`, stacked on
+the Aurora editor's browser base layer). It needs Chrome or Chromium and pnpm,
+and never talks to a running instance. The editor's shared
+`installed-blocks` script checks that both blocks are registered, render,
+edit, save and reload in the editor and on the published page.
+
+```bash
+uv run --frozen --extra test invoke e2e
+```
+
+The log is written to `var/test-logs/`. A plain `pytest` skips the test.
+
 `test/seam-lockstep.test.ts` checks that the property table in this README
 matches the stylesheet literally, so keep the two in step.
 
