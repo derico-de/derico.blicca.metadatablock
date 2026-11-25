@@ -2,10 +2,10 @@
  * An Aurora-shaped registry, and nothing more.
  *
  * Ticket 02 established that Blicca is upstream **plus deltas**, and that
- * the deltas are the risk this block carries: `choices` and
- * `backgroundColor`'s `styleFieldDefinition` are registered by the Blicca
- * wrapper and by nobody upstream, so a field that leans on either silently
- * degrades to a single-line text input in Aurora proper.
+ * the deltas are the risk this block carries. The delta that remains is
+ * `backgroundColor`'s `styleFieldDefinition`, which only the Blicca wrapper
+ * registers. `choices`, `textarea` and `select` were Blicca-only until
+ * `@plone/cmsui` 1.0.0-alpha.15 registered them upstream.
  *
  * ## This used to be a transcription. Ticket 15 replaced it with the real thing.
  *
@@ -15,10 +15,10 @@
  * the real Aurora installers instead. It decided: **install them**, and the
  * deciding argument was not fidelity in general but a specific circularity.
  *
- * The assertions this fixture exists to support are mostly assertions of
- * ABSENCE — `choices` is not registered upstream, nor `textarea`, nor
- * `select`, nor a `backgroundColor` style field. Against a transcription
- * those pass because *we chose not to transcribe them*. They restate the
+ * The assertions this fixture exists to support are assertions about what
+ * upstream registers and what it does not, such as a `backgroundColor` style
+ * field. Against a transcription those pass because *we chose what to
+ * transcribe*. They restate the
  * fixture's own construction and cannot fail while the hypothesis they
  * describe is false. Against the packages Aurora actually ships, the same
  * line is an observation about upstream, which is what ticket 02 named as
@@ -39,7 +39,7 @@
  * The versions are pinned to the ones the host provides — read off
  * `plone.blicca.auroraeditor`'s `wrapper/package.json`, not off npm's
  * `latest`, because the question this fixture answers is what THIS host's
- * Aurora does. `@plone/plate` is alpha.9 here while npm has newer.
+ * Aurora does. npm may have newer ones.
  *
  * ## What is still local
  *
@@ -66,12 +66,12 @@ import installCmsui from '@plone/cmsui';
  *
  * Imported INDEPENDENTLY rather than read back out of the registry, which is
  * what makes `expect(getWidget('align')).toBe(UpstreamAlignWidget)` a claim
- * about cmsui rather than a tautology. pnpm resolves a single
- * `@plone/components` instance for both this module and cmsui's own import
- * (one entry in `.pnpm`), so the objects are identical — asserted directly
+ * about cmsui rather than a tautology. Both imports resolve to the one
+ * installed `@plone/cmsui`, so the objects are identical — asserted directly
  * in `aurora-harness.test.tsx` before anything is built on it.
  */
-import { AlignWidget, TextField } from '@plone/components/quanta';
+import { AlignWidget } from '@plone/cmsui/components/PickerWidgets/PickerWidgets';
+import { TextWidget } from '@plone/cmsui/components/TextWidget/TextWidget';
 import ImageWidget from '@plone/cmsui/components/ImageWidget/ImageWidget';
 import { ObjectBrowserWidget } from '@plone/cmsui/components/ObjectBrowserWidget/ObjectBrowserWidget';
 
@@ -95,7 +95,7 @@ export type UpstreamConfig = {
 };
 
 /** Upstream's default widget: every unmatched field lands here. */
-export const UpstreamTextField = TextField as unknown as ComponentType<any>;
+export const UpstreamTextWidget = TextWidget as unknown as ComponentType<any>;
 export const UpstreamAlignWidget = AlignWidget as unknown as ComponentType<any>;
 export const UpstreamImageWidget = ImageWidget as unknown as ComponentType<any>;
 export const UpstreamObjectBrowserWidget =
@@ -126,11 +126,11 @@ export const UPSTREAM_WIDTHS = [
 ];
 
 /**
- * The blocks `@plone/blocks` registers. A block must appear ALONGSIDE
- * these, displacing none — `teaser` above all, which is why the block is
- * no block claims an upstream key (registration is last-wins by key).
+ * The blocks `@plone/blocks` registers (the Blicca wrapper drops `maps`).
+ * A block must appear ALONGSIDE these, displacing none: registration is
+ * last-wins by key, so no block claims an upstream key.
  */
-export const UPSTREAM_BLOCKS = ['image', 'teaser', 'video', 'listing'];
+export const UPSTREAM_BLOCKS = ['image', 'teaser', 'video', 'listing', 'maps'];
 
 /**
  * Apply Aurora's registrations to a config, in the host's own order —
@@ -138,9 +138,9 @@ export const UPSTREAM_BLOCKS = ['image', 'teaser', 'video', 'listing'];
  * `bootstrap/config.ts`, which mirrors Aurora's `registry.config.ts`.
  * Blocks must run before cmsui: it is what creates `blocksConfig`.
  *
- * Idempotent. `installBlocks` resets `blocksConfig` to `{}` and `installCmsui`
- * appends to `settings.cssLayers`, so a second call through a shared module
- * singleton would drop the block's own registration and double the layer.
+ * Idempotent. `installBlocks` resets `blocksConfig` to `{}`, so a second
+ * call through a shared module singleton would drop the block's own
+ * registration.
  * Tracked in a WeakSet rather than a marker property because `@plone/registry`
  * seals its config object — assigning to it throws, which is itself worth
  * knowing: nothing can bolt state onto the host's registry at runtime.
@@ -161,38 +161,27 @@ export function installUpstreamRegistry<T extends UpstreamConfig>(config: T): T 
 }
 
 /**
- * The wrapper's overrides, listed so a test can assert their absence by
- * name rather than by a bare `toBeUndefined()`. Read off
- * `plone.blicca.auroraeditor`'s `wrapper/src/bootstrap/config.ts`.
+ * How the host resolves a `choices` widget.
  *
- * Since ticket 15 these are absent from the fixture because upstream does
- * not register them, not because the fixture declined to.
- */
-/**
- * How the host actually resolves a `choices` widget — and the reason this is
- * a function rather than a `getWidget('choices')` call at every call site.
- *
- * `config.getWidget(key)` walks the widget CATEGORIES and looks `key` up
- * inside each, guarded by `typeof group === 'object'`. But Blicca registers
- * the choices widget as `registerWidget({ key: 'choices', definition:
- * BliccaChoicesWidget })` — a bare component, not a `{ name: Component }`
- * map — and `registerWidget` stores a non-map definition AS the category:
- * `widgets.choices = BliccaChoicesWidget`. A function fails the
- * `typeof === 'object'` guard, so `getWidget('choices')` skips right over it
- * and returns `undefined` **whether or not it is registered**.
- *
- * `Field.tsx` knows this and reads `config.widgets?.choices` directly
- * (`getWidgetByChoices`). Every assertion about `choices` must use the same
- * path, or it is vacuous — which is what ticket 15's mutation run caught:
- * registering Blicca's widget into the fixture left every "no choices
- * widget" test in this suite green.
+ * Upstream registers the choices widget as a bare component, not as a
+ * `{ name: Component }` map, so it IS the category: `widgets.choices`.
+ * `getWidget('choices')` looks inside categories and cannot see it.
+ * `Field.tsx` reads `config.widgets.choices` directly, and every assertion
+ * about `choices` must use the same path, or it is vacuous.
  */
 export function choicesWidgetOf(config: UpstreamConfig): unknown {
   return (config as any).widgets?.choices;
 }
 
+/**
+ * The wrapper's overrides, listed so a test can assert their absence by
+ * name. Read off `plone.blicca.auroraeditor`'s
+ * `wrapper/src/bootstrap/config.ts`.
+ *
+ * `substitutedWidgets` are keys upstream registers too; what must be absent
+ * here is Blicca's version of them.
+ */
 export const BLICCA_ONLY_REGISTRATIONS = {
-  widgetKeys: ['choices'],
   styleFieldDefinitions: ['backgroundColor'],
-  substitutedWidgets: ['object_browser', 'image', 'boolean', 'querystring'],
+  substitutedWidgets: ['object_browser', 'image', 'querystring', 'textarea'],
 } as const;

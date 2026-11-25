@@ -10,12 +10,12 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, render, screen } from '@testing-library/react';
-import { createStore, Provider } from 'jotai';
+import { Provider } from 'jotai';
 import config from '@plone/registry';
 
 import { MetadataNoticeWidget, MetadataSectionNoticeWidget } from '../src/widgets/NoticeWidget';
 import { resetCatalogCache } from '../src/metadata/catalog-source';
-import { installUpstreamRegistry } from './upstream-registry';
+import { host } from './form-atom';
 
 const CATALOG = [
   { id: 'title', title: 'Title', kind: 'text', value: 'A doc', input: 'line' },
@@ -23,15 +23,6 @@ const CATALOG = [
   { id: 'relatedItems', title: 'Related', kind: 'links', value: [{ href: 'http://nohost/a', title: 'A' }] },
   { id: 'modified', title: 'Modified', kind: 'text', value: 'today' },
 ];
-
-/** A host: Aurora's registry, whose `formAtom` utility the notices read. */
-function host(content: Record<string, unknown>) {
-  const aurora = installUpstreamRegistry(config as any);
-  const formAtom = (aurora as any).getUtility({ name: 'formAtom', type: 'atom' }).method();
-  const store = createStore();
-  store.set(formAtom, content);
-  return { store, formAtom };
-}
 
 function deferred<T>() {
   let resolve!: (value: T) => void;

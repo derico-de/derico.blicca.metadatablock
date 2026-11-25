@@ -28,7 +28,10 @@
       "@plone/cmsui": [
         "./test/aurora-packages.d.ts"
       ],
-      "@plone/components/quanta": [
+      "@plone/cmsui/components/PickerWidgets/PickerWidgets": [
+        "./test/aurora-packages.d.ts"
+      ],
+      "@plone/cmsui/components/TextWidget/TextWidget": [
         "./test/aurora-packages.d.ts"
       ],
       "@plone/cmsui/components/ImageWidget/ImageWidget": [

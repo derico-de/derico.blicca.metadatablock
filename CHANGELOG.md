@@ -3,6 +3,10 @@
 ## 1.0.0a9 (unreleased)
 
 
+- Develop and test against the `@plone/*` packages the editor ships
+  (`@plone/cmsui` 1.0.0-alpha.15).
+- A test fails when a component uses an editor utility class that is in none
+  of those packages, since the editor's sheet then lacks it.
 - Test the blocks in a browser on a site the suite starts itself
   (`invoke e2e`); the editor's own test suite no longer covers this add-on.
 - Require Python 3.11, as `plone.blicca.auroraeditor` does.

@@ -4,13 +4,12 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { createStore, Provider } from 'jotai';
-import config from '@plone/registry';
+import { Provider } from 'jotai';
 
 import MetadataEdit from '../src/metadata/MetadataEdit';
 import MetadataView from '../src/metadata/MetadataView';
 import { MetadataNoticeWidget } from '../src/widgets/NoticeWidget';
-import { installUpstreamRegistry } from './upstream-registry';
+import { host } from './form-atom';
 
 const ROWS = {
   count: { id: 'count', title: 'Count', kind: 'text', value: '3', input: 'number', raw: 3, schema: { type: 'integer' } },
@@ -48,14 +47,6 @@ const ROWS = {
 };
 
 const CATALOG = Object.values(ROWS);
-
-function host(content: Record<string, unknown>) {
-  const aurora = installUpstreamRegistry(config as any);
-  const formAtom = (aurora as any).getUtility({ name: 'formAtom', type: 'atom' }).method();
-  const store = createStore();
-  store.set(formAtom, content);
-  return { store, formAtom, aurora };
-}
 
 function mount(field: string, content: Record<string, unknown>) {
   const { store, formAtom } = host(content);

@@ -98,6 +98,9 @@ for a user who may not type it (ADR 0001's live title, kept).
 - In Aurora proper the blocks bind the same atom (`@plone/cmsui` registers
   the `formAtom` utility) and Aurora's own form persists every field, so
   inline editing works there without the Blicca wrapper.
+  AMENDED: `@plone/cmsui` 1.0.0-alpha.15 replaced that atom with a form store
+  and registers no `formAtom`. Only the Blicca editor still does, so in
+  Aurora proper inline editing has no effect until the blocks bind the store.
 - A rejected field (validation) fails the whole save, as on the Content
   tab; the block offers no field the PATCH would refuse on permission.
 - Inline editing in Aurora proper has one gap the Blicca surface does not:
