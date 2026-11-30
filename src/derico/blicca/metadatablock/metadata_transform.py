@@ -15,7 +15,7 @@ provenance stamp. It also gives the sidebar's field select its options.
 Registered as ``(context, request)`` subscription adapters providing
 ``IBlockFieldSerializationTransformer`` / ``IBlockFieldDeserializationTransformer``,
 for both ``IBlocks`` content and the site root, once per block type.
-plone.restapi's ``NestedBlocksVisitor`` recurses into the somersault value
+plone.restapi's ``NestedBlocksVisitor`` recurses into the Plate region value
 tree, so a metadata block nested in a Plate tree is transformed too, on
 restapi GET and on classic rendering alike.
 
