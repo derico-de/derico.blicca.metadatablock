@@ -3,7 +3,9 @@
 ## 1.0.0a10 (unreleased)
 
 
-- Nothing changed yet.
+- Require `plone.blicca.auroraeditor>=2.0.0a1`, which stores the page body
+  in the `main` region with `"@type": "plate"` and keeps it out of
+  `blocks_layout`, and plone.restapi 10.3.0.
 
 
 ## 1.0.0a9 (2026-11-30)

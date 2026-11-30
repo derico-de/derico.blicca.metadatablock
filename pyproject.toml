@@ -28,7 +28,7 @@ dependencies = [
     # distribution. 1.0.0a4 also retired `block_api` from IAuroraBlockAddon
     # (ADR 0024); an older editor would read these records' missing
     # declaration as incompatible.
-    "plone.blicca.auroraeditor>=1.0.0a4",
+    "plone.blicca.auroraeditor>=2.0.0a1",
 ]
 
 [project.optional-dependencies]
