@@ -36,8 +36,11 @@ describe('install()', () => {
     for (const [key, widget] of Object.entries(METADATA_WIDGETS)) {
       expect(upstream.getWidget(key)).toBe(widget);
     }
+    // Upstream cmsui registers its own `object_list` since alpha.18, so the
+    // check is that ours does not claim the key, not that the key is free.
+    const ours = new Set<unknown>(Object.values(METADATA_WIDGETS));
     for (const key of ['object_list', 'metadata_boolean']) {
-      expect(upstream.getWidget(key)).toBeUndefined();
+      expect(ours.has(upstream.getWidget(key))).toBe(false);
     }
   });
 
