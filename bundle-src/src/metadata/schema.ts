@@ -46,17 +46,11 @@ function backgroundField(data: Record<string, unknown>, blockType: string) {
     data,
     blockType,
     fieldName: BACKGROUND_FIELD_NAME,
-  }) as Array<{ name?: unknown; label?: unknown }>;
-  const choices = definitions
-    .filter((definition) => typeof definition?.name === 'string')
-    .map((definition) => [definition.name, definition.label || definition.name]);
-  if (!choices.length) return null;
-  return {
-    title: 'Background',
-    choices,
-    ...(choices.some(([name]) => name === 'none') ? { default: 'none' } : {}),
-    styleField: true,
-  };
+  }) as unknown[];
+  if (!definitions.length) return null;
+  // The editor fills the choices (None first, default `none`) from the
+  // `block_style_fields` record, so the schema declares only the field.
+  return { title: 'Background', styleField: true };
 }
 
 function styling(background: ReturnType<typeof backgroundField>) {
