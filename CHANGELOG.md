@@ -3,6 +3,9 @@
 ## 1.0.0a10 (unreleased)
 
 
+- Background choices, with None first, now come from the editor and its
+  `block_style_fields` record, not from this block's schema. Requires a
+  `plone.blicca.auroraeditor` with that record.
 - Require `plone.blicca.auroraeditor>=2.0.0a1`, which stores the page body
   in the `main` region with `"@type": "plate"` and keeps it out of
   `blocks_layout`, and plone.restapi 10.3.0.

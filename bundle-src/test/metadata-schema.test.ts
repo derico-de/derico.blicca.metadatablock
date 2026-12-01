@@ -16,6 +16,13 @@ import { installUpstreamRegistry } from './upstream-registry';
 
 installUpstreamRegistry(config as any);
 
+const registerBackgrounds = (definitions: unknown[]) =>
+  (config as any).registerUtility({
+    type: 'styleFieldDefinition',
+    name: 'backgroundColor',
+    method: () => definitions,
+  });
+
 const fieldsOf = (schema: { fieldsets: Array<{ fields: string[] }> }) =>
   schema.fieldsets.flatMap((fieldset) => fieldset.fields);
 
@@ -136,5 +143,25 @@ describe('the index-keyed renderer invariant', () => {
     // No palette upstream: absent by mechanism. Were one registered, it
     // would be appended, and appended is last.
     expect(styling.fields).toEqual(['blockWidth']);
+    expect(bare.properties).not.toHaveProperty('backgroundColor');
   });
+
+  it.each([MetadataSchema, MetadataSectionSchema])(
+    'declares the background without choices where a palette is registered (%o)',
+    (make) => {
+      // The editor fills the choices, None first, from `block_style_fields`.
+      registerBackgrounds([{ name: 'primary', label: 'Primary' }]);
+      try {
+        const schema = make({ formData: {} });
+        const styling = schema.fieldsets.find((f) => f.id === 'styling')!;
+        expect(styling.fields.at(-1)).toBe('backgroundColor');
+        expect(schema.properties.backgroundColor).toEqual({
+          title: 'Background',
+          styleField: true,
+        });
+      } finally {
+        registerBackgrounds([]);
+      }
+    },
+  );
 });
