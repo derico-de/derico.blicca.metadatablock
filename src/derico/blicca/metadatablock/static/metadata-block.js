@@ -707,22 +707,22 @@ function MetadataSectionEdit(props) {
 }
 const METADATA_BLOCK_TYPE = "derico.metadata";
 const METADATA_SECTION_BLOCK_TYPE = "derico.metadataSection";
-const BACKGROUND_FIELD_NAME = "backgroundColor";
-function backgroundField(data, blockType) {
-  const definitions = getStyleFieldDefinitionsFromRegistry(BACKGROUND_FIELD_NAME, {
+const THEME_FIELD_NAME = "theme";
+function themeField(data, blockType) {
+  const definitions = getStyleFieldDefinitionsFromRegistry(THEME_FIELD_NAME, {
     data,
     blockType,
-    fieldName: BACKGROUND_FIELD_NAME
+    fieldName: THEME_FIELD_NAME
   });
   if (!definitions.length) return null;
-  return { title: "Background", styleField: true };
+  return { title: "Theme", styleField: true };
 }
-function styling(background) {
+function styling(theme) {
   return {
     fieldset: {
       id: "styling",
       title: "Styling",
-      fields: ["blockWidth", ...background ? [BACKGROUND_FIELD_NAME] : []]
+      fields: ["blockWidth", ...theme ? [THEME_FIELD_NAME] : []]
     },
     properties: {
       blockWidth: {
@@ -731,12 +731,12 @@ function styling(background) {
         default: "default",
         styleField: true
       },
-      ...background ? { [BACKGROUND_FIELD_NAME]: background } : {}
+      ...theme ? { [THEME_FIELD_NAME]: theme } : {}
     }
   };
 }
 function MetadataSchema({ formData = {} } = {}) {
-  const style = styling(backgroundField(formData, METADATA_BLOCK_TYPE));
+  const style = styling(themeField(formData, METADATA_BLOCK_TYPE));
   return {
     title: "Metadata",
     fieldsets: [
@@ -782,7 +782,7 @@ function MetadataSchema({ formData = {} } = {}) {
   };
 }
 function MetadataSectionSchema({ formData = {} } = {}) {
-  const style = styling(backgroundField(formData, METADATA_SECTION_BLOCK_TYPE));
+  const style = styling(themeField(formData, METADATA_SECTION_BLOCK_TYPE));
   return {
     title: "Metadata section",
     fieldsets: [
