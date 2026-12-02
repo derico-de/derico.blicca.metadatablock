@@ -6,7 +6,7 @@
  * 1. The schema function receives `{ props, formData, intl }`, not `{ data }`.
  * 2. `BlockSettingsFormRenderer` keys its fields by ARRAY INDEX and re-runs
  *    this function on every change, so a conditional field must be LAST in
- *    its fieldset. The only conditional field is the background, and it is
+ *    its fieldset. The only conditional field is the theme, and it is
  *    last.
  *
  * The field pickers and the layout select name a NAMESPACED widget of this
@@ -34,31 +34,31 @@ import { DEFAULT_LAYOUT, LAYOUTS } from './data';
 export const METADATA_BLOCK_TYPE = 'derico.metadata';
 export const METADATA_SECTION_BLOCK_TYPE = 'derico.metadataSection';
 
-const BACKGROUND_FIELD_NAME = 'backgroundColor';
+const THEME_FIELD_NAME = 'theme';
 
 /**
- * Backgrounds are the host's palette, not ours — `backgroundField` returns
+ * Themes are the host's palette, not ours — `themeField` returns
  * `null` where the host registers none, so the control is absent in Aurora
  * proper BY MECHANISM rather than by a flag we maintain.
  */
-function backgroundField(data: Record<string, unknown>, blockType: string) {
-  const definitions = getStyleFieldDefinitionsFromRegistry(BACKGROUND_FIELD_NAME, {
+function themeField(data: Record<string, unknown>, blockType: string) {
+  const definitions = getStyleFieldDefinitionsFromRegistry(THEME_FIELD_NAME, {
     data,
     blockType,
-    fieldName: BACKGROUND_FIELD_NAME,
+    fieldName: THEME_FIELD_NAME,
   }) as unknown[];
   if (!definitions.length) return null;
   // The editor fills the choices (None first, default `none`) from the
   // `block_style_fields` record, so the schema declares only the field.
-  return { title: 'Background', styleField: true };
+  return { title: 'Theme', styleField: true };
 }
 
-function styling(background: ReturnType<typeof backgroundField>) {
+function styling(theme: ReturnType<typeof themeField>) {
   return {
     fieldset: {
       id: 'styling',
       title: 'Styling',
-      fields: ['blockWidth', ...(background ? [BACKGROUND_FIELD_NAME] : [])],
+      fields: ['blockWidth', ...(theme ? [THEME_FIELD_NAME] : [])],
     },
     properties: {
       blockWidth: {
@@ -67,7 +67,7 @@ function styling(background: ReturnType<typeof backgroundField>) {
         default: 'default',
         styleField: true,
       },
-      ...(background ? { [BACKGROUND_FIELD_NAME]: background } : {}),
+      ...(theme ? { [THEME_FIELD_NAME]: theme } : {}),
     },
   };
 }
@@ -75,7 +75,7 @@ function styling(background: ReturnType<typeof backgroundField>) {
 type SchemaArgs = { formData?: Record<string, unknown> };
 
 export function MetadataSchema({ formData = {} }: SchemaArgs = {}) {
-  const style = styling(backgroundField(formData, METADATA_BLOCK_TYPE));
+  const style = styling(themeField(formData, METADATA_BLOCK_TYPE));
   return {
     title: 'Metadata',
     fieldsets: [
@@ -122,7 +122,7 @@ export function MetadataSchema({ formData = {} }: SchemaArgs = {}) {
 }
 
 export function MetadataSectionSchema({ formData = {} }: SchemaArgs = {}) {
-  const style = styling(backgroundField(formData, METADATA_SECTION_BLOCK_TYPE));
+  const style = styling(themeField(formData, METADATA_SECTION_BLOCK_TYPE));
   return {
     title: 'Metadata section',
     fieldsets: [

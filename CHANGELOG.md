@@ -3,6 +3,10 @@
 ## 1.0.0a10 (unreleased)
 
 
+- Rename the block background style field to `theme`: the schema field and
+  the stored block value. Requires a `plone.blicca.auroraeditor` with
+  upgrade step 1014, which moves stored `backgroundColor` values on every
+  page; this add-on needs no migration.
 - Background choices, with None first, now come from the editor and its
   `block_style_fields` record, not from this block's schema. Requires a
   `plone.blicca.auroraeditor` with that record.
