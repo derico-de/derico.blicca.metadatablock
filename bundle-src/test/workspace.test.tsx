@@ -75,7 +75,7 @@ describe('the upstream registry fixture', () => {
     expect(upstream.getWidget('choices')).toBeUndefined();
   });
 
-  it('registers no `backgroundColor` style field', () => {
+  it('registers no `theme` style field', () => {
     for (const name of BLICCA_ONLY_REGISTRATIONS.styleFieldDefinitions) {
       expect(upstream.getUtility({ type: 'styleFieldDefinition', name }).method).toBeUndefined();
     }

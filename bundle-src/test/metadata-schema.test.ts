@@ -16,10 +16,10 @@ import { installUpstreamRegistry } from './upstream-registry';
 
 installUpstreamRegistry(config as any);
 
-const registerBackgrounds = (definitions: unknown[]) =>
+const registerThemes = (definitions: unknown[]) =>
   (config as any).registerUtility({
     type: 'styleFieldDefinition',
-    name: 'backgroundColor',
+    name: 'theme',
     method: () => definitions,
   });
 
@@ -137,30 +137,30 @@ describe('the Metadata Section block', () => {
 });
 
 describe('the index-keyed renderer invariant', () => {
-  it.each([MetadataSchema, MetadataSectionSchema])('puts the conditional background last (%o)', (make) => {
+  it.each([MetadataSchema, MetadataSectionSchema])('puts the conditional theme last (%o)', (make) => {
     const bare = make({ formData: {} });
     const styling = bare.fieldsets.find((f) => f.id === 'styling')!;
     // No palette upstream: absent by mechanism. Were one registered, it
     // would be appended, and appended is last.
     expect(styling.fields).toEqual(['blockWidth']);
-    expect(bare.properties).not.toHaveProperty('backgroundColor');
+    expect(bare.properties).not.toHaveProperty('theme');
   });
 
   it.each([MetadataSchema, MetadataSectionSchema])(
-    'declares the background without choices where a palette is registered (%o)',
+    'declares the theme without choices where a palette is registered (%o)',
     (make) => {
       // The editor fills the choices, None first, from `block_style_fields`.
-      registerBackgrounds([{ name: 'primary', label: 'Primary' }]);
+      registerThemes([{ name: 'primary', label: 'Primary' }]);
       try {
         const schema = make({ formData: {} });
         const styling = schema.fieldsets.find((f) => f.id === 'styling')!;
-        expect(styling.fields.at(-1)).toBe('backgroundColor');
-        expect(schema.properties.backgroundColor).toEqual({
-          title: 'Background',
+        expect(styling.fields.at(-1)).toBe('theme');
+        expect(schema.properties.theme).toEqual({
+          title: 'Theme',
           styleField: true,
         });
       } finally {
-        registerBackgrounds([]);
+        registerThemes([]);
       }
     },
   );

@@ -53,7 +53,7 @@ and `derico.metadataSection`.
 - **One markup, one stylesheet** for the public page, the editor canvas and
   an Aurora frontend.
 - **Themeable** through twenty-one `--metadata-*` CSS custom properties.
-- **Block width and background colour** come from the editor's regular block
+- **Block width and theme** come from the editor's regular block
   styling controls.
 
 ## Requirements
@@ -160,7 +160,7 @@ The **Metadata section** block:
 - The root carries the chosen field as `has--field--<id>` and its kind as
   `has--kind--<kind>`. With **Show in view** off, nothing is emitted at all.
 - Everything inside is left out when it has nothing to show.
-- Block width and background classes are added by the editor on a wrapper
+- Block width and theme classes are added by the editor on a wrapper
   around this markup, as for every Plone block.
 
 ## How it works

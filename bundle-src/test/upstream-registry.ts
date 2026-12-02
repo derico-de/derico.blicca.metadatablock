@@ -3,7 +3,7 @@
  *
  * Ticket 02 established that Blicca is upstream **plus deltas**, and that
  * the deltas are the risk this block carries. The delta that remains is
- * `backgroundColor`'s `styleFieldDefinition`, which only the Blicca wrapper
+ * `theme`'s `styleFieldDefinition`, which only the Blicca wrapper
  * registers. `choices`, `textarea` and `select` were Blicca-only until
  * `@plone/cmsui` 1.0.0-alpha.15 registered them upstream.
  *
@@ -16,7 +16,7 @@
  * deciding argument was not fidelity in general but a specific circularity.
  *
  * The assertions this fixture exists to support are assertions about what
- * upstream registers and what it does not, such as a `backgroundColor` style
+ * upstream registers and what it does not, such as a `theme` style
  * field. Against a transcription those pass because *we chose what to
  * transcribe*. They restate the
  * fixture's own construction and cannot fail while the hypothesis they
@@ -182,6 +182,6 @@ export function choicesWidgetOf(config: UpstreamConfig): unknown {
  * here is Blicca's version of them.
  */
 export const BLICCA_ONLY_REGISTRATIONS = {
-  styleFieldDefinitions: ['backgroundColor'],
+  styleFieldDefinitions: ['theme'],
   substitutedWidgets: ['object_browser', 'image', 'querystring', 'textarea'],
 } as const;
