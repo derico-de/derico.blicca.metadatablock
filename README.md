@@ -25,6 +25,16 @@ The blocks are inspired by
 by the European Environment Agency. Their `@type`s are `derico.metadata`
 and `derico.metadataSection`.
 
+## Screenshots
+
+An event page with its description and tags as **Metadata** blocks and a **Metadata section** as a table:
+
+![The event's description, a table with dates, location, contact and related items, and the tags](https://raw.githubusercontent.com/derico-de/derico.blicca.metadatablock/main/docs/screenshots/blocks.png)
+
+In the editor, the fields are edited in place:
+
+![The same blocks on the editor canvas with date fields, related items and tags to edit, and the section's settings in the sidebar](https://raw.githubusercontent.com/derico-de/derico.blicca.metadatablock/main/docs/screenshots/editor.png)
+
 ## Features
 
 - **Any field of the page.** Every field of the content type and its

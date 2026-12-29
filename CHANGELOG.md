@@ -3,7 +3,7 @@
 ## 1.0.0a11 (unreleased)
 
 
-- Nothing changed yet.
+- Show screenshots in the README.
 
 
 ## 1.0.0a10 (2026-12-03)
