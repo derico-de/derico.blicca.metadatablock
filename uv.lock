@@ -655,7 +655,7 @@ wheels = [
 
 [[package]]
 name = "derico-blicca-metadatablock"
-version = "1.0.0a10.dev0"
+version = "1.0.0a11.dev0"
 source = { editable = "." }
 dependencies = [
     { name = "plone" },
@@ -2614,33 +2614,46 @@ source = { editable = "../plone.blicca.auroraeditor" }
 dependencies = [
     { name = "pillow" },
     { name = "plone-api" },
+    { name = "plone-app-content" },
+    { name = "plone-app-linkintegrity" },
     { name = "plone-app-upgrade" },
     { name = "plone-browserlayer" },
+    { name = "plone-dexterity" },
     { name = "plone-locking" },
     { name = "plone-restapi" },
     { name = "plone-volto" },
+    { name = "plone-weaver" },
     { name = "products-cmfplone" },
     { name = "requests" },
     { name = "setuptools" },
+    { name = "z3c-relationfield" },
+    { name = "zope-copy" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "pillow", specifier = ">=13.0.0" },
     { name = "plone-api" },
+    { name = "plone-app-content" },
     { name = "plone-app-contenttypes", marker = "extra == 'test'" },
+    { name = "plone-app-linkintegrity" },
+    { name = "plone-app-multilingual", marker = "extra == 'test'" },
     { name = "plone-app-testing", marker = "extra == 'test'" },
     { name = "plone-app-upgrade" },
     { name = "plone-browserlayer" },
+    { name = "plone-dexterity" },
     { name = "plone-locking" },
     { name = "plone-restapi", specifier = ">=10.3.0" },
     { name = "plone-testing", marker = "extra == 'test'" },
     { name = "plone-volto" },
-    { name = "products-cmfplone" },
+    { name = "plone-weaver" },
+    { name = "products-cmfplone", specifier = ">=6.2" },
     { name = "pytest", marker = "extra == 'test'" },
     { name = "pytest-plone", marker = "extra == 'test'", specifier = ">=0.5.0" },
     { name = "requests" },
     { name = "setuptools" },
+    { name = "z3c-relationfield" },
+    { name = "zope-copy" },
 ]
 provides-extras = ["test"]
 
@@ -3432,6 +3445,25 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/d6/6f/0e5c4a43b94a1fbb510d0b6412aff6ca82c23bfd4ca775a1616489d95d28/plone_volto-6.0.1.tar.gz", hash = "sha256:52e0181dfde922908eb00ba94cc4fb9d1ac803db6f39506f0c87290c6ad1b04c", size = 271925, upload-time = "2026-06-26T08:33:36.783Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/3c/7d/213aa5f209956b8cf2ba196ca1739cf7bf84a31cd8f68b00b77b01c0c8d5/plone_volto-6.0.1-py3-none-any.whl", hash = "sha256:e232b8c614887951044ceaec519504776f6c2cd04c9a8e905e8d208a8ba415df", size = 282396, upload-time = "2026-06-26T08:33:35.322Z" },
+]
+
+[[package]]
+name = "plone-weaver"
+version = "1.0.0a2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "chameleon" },
+    { name = "cssselect" },
+    { name = "lxml" },
+    { name = "paste" },
+    { name = "plone-app-caching" },
+    { name = "plone-app-upgrade" },
+    { name = "plone-classicui" },
+    { name = "products-cmfplone" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/d0/fa/65b983b8af78ecae56bd083e691a8133ef4541fa09dbf7439e5533e6b385/plone_weaver-1.0.0a2.tar.gz", hash = "sha256:5a8cc595cd3c07f63fa30dcd817c29fa85b1d0f9393e26921d33bfc66afc0517", size = 282551, upload-time = "2026-12-29T10:45:27.248Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/48/d0/5f5862bb501a4b24330a40fc3fc3aca6cfda12b5cc57032dc48d5d45fed4/plone_weaver-1.0.0a2-py3-none-any.whl", hash = "sha256:2da558a455d691f8040248dc55b4a0a6696f5f71e6e812e42e16af058fec9310", size = 44542, upload-time = "2026-12-29T10:45:25.554Z" },
 ]
 
 [[package]]
