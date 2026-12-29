@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0a12 (unreleased)
+
+
+- Nothing changed yet.
+
+
 ## 1.0.0a11 (2026-12-29)
 
 
