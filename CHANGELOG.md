@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0a11 (unreleased)
+## 1.0.0a11 (2026-12-29)
 
 
 - Show screenshots in the README.
